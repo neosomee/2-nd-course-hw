@@ -363,8 +363,23 @@ html {
     gap: 36px;
 }
 
+
+.mini-games__text {
+    width: 100%;
+    max-width: 497px;
+    height: auto;
+    margin: 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 32px;
+    color: #202027;
+}
+
 .mini-games__name {
-    width: 504px;
+    width: 100%;
+    max-width: 504px;
     margin: 0;
 
     font-family: "Montserrat", sans-serif;
@@ -381,18 +396,6 @@ html {
     gap: 24px;
 
     width: 100%;
-}
-
-.mini-games__text {
-    width: 497px;
-    height: 64px;
-    margin: 0;
-
-    font-family: "Montserrat", sans-serif;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 32px;
-    color: #202027;
 }
 
 .mini-games__button {
