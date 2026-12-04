@@ -1,4 +1,3 @@
-
 function startQuiz() {
     const quiz = [
         {
@@ -33,4 +32,62 @@ function startQuiz() {
     }
 
     alert("Правильных ответов: " + correctCount + " из " + quiz.length);
+}
+
+
+function guessNumbers() {
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let userNumber = Number(prompt('Угадай число от 1 до 100'));
+
+    while (userNumber !== randomNumber) {
+        if (userNumber > randomNumber) {
+            alert("Меньше!")
+        } else if (userNumber < randomNumber) {
+            alert("Больше!")
+        } 
+
+        userNumber = Number(prompt("Попробуй еще раз!"))
+    }
+    alert("Ты угадал!")
+}
+
+
+function simpleArithmetic() {
+    let num1 = Math.floor(Math.random() * 10) + 1;
+    let num2 = Math.floor(Math.random() * 10) + 1;
+
+    let operations = ["+", "-", "*", "/"]
+    let randomIndex = Math.floor(Math.random() * operations.length);
+    let operation = operations[randomIndex];
+    let answer = Number(prompt(`${num1} ${operation} ${num2} = ?`))
+    let correctAnswer;
+
+    if (operation === "+") {
+        correctAnswer = num1 + num2;
+    }
+
+    if (operation === "-") {
+        correctAnswer = num1 - num2;
+    }
+
+    if (operation === "*") {
+        correctAnswer = num1 * num2;
+    }
+
+    if (operation === "/") {
+        correctAnswer = num1 / num2;
+    }
+
+    if (answer === correctAnswer) {
+        alert("Правильно!")
+    } else {
+        alert("Неправильно!")
+    }
+}
+
+
+function reverseText() {
+    let textUser = String(prompt("Введи текст"))
+    let reversingText = textUser.split("").reverse().join("");
+    alert(reversingText)
 }
