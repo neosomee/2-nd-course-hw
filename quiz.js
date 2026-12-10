@@ -91,3 +91,52 @@ function reverseText() {
     let reversingText = textUser.split("").reverse().join("");
     alert(reversingText)
 }
+
+
+
+function rockPaperScissors() {
+    const options = ["камень", "ножницы", "бумага"];
+
+    const playerChoice = prompt(
+        "Выбери камень, ножницы или бумагу"
+    );
+
+    if (playerChoice === null) {
+        return;
+    }
+
+    const choice = playerChoice.trim().toLowerCase();
+
+    if (!options.includes(choice)) {
+        alert("Неверный выбор! Введи камень, ножницы или бумагу.");
+        return;
+    }
+
+    function getComputerChoice() {
+        const idx = Math.floor(Math.random() * options.length);
+        return options[idx];
+    }
+
+    function compare(a, b) {
+        if (a === b) {
+            return "Ничья!";
+        }
+
+        const wins = {
+            камень: "ножницы",
+            ножницы: "бумага",
+            бумага: "камень"
+        };
+
+        return wins[a] === b ? "Ты победил!" : "Ты проиграл!";
+    }
+
+    const computerChoice = getComputerChoice();
+    const result = compare(choice, computerChoice);
+
+    alert(
+        "Твой выбор: " + choice +
+        "\nВыбор компьютера: " + computerChoice +
+        "\n\n" + result
+    );
+}
