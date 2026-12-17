@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- Задание 1 -->
+
+    <h1 class="title">Привет! Это мой заголовок</h1>
+    <button class="toggle-button">Скрыть</button>
+
+
+    <!-- Задание 2 -->
+
+    <p class="paragraph">Lorem ipsum dolor sit amet.</p>
+    <button class="color-button">Изменить цвет</button>
+
+    <!-- Задание 3 -->
+
+    <h1 class="title2">Привет, измени меня</h1>
+    <button class="text-button">Изменить текст кнопки</button>
+
+    <!-- Задание 4 -->
+    <div class="task-4">
+        <p class="description">Первый текст</p>
+        <p class="description">Второй текст</p>
+        <div class="description">Третий текст</div>
+    </div>
+
+    <!-- Задание 5 -->
+    <div class="task-5">
+        <p class="description">Первый текст</p>
+        <p class="description">Второй текст</p>
+        <p class="another-class">Третий текст</p>
+    </div>
+
+    <!-- Задание 6 -->
+    <button class="addButton">Добавить элемент</button>
+
+    <!-- Задание 7 -->
+    <button class="delButton">Удалить элемент</button>
+
+    <div class="task-7">
+        <p class="description">Первый текст</p>
+        <p class="description">Второй текст</p>
+        <div class="description">Третий текст</div>
+    </div>
+
+    <script>
+        // Task 1
+        const title = document.querySelector(".title");
+        const toggleButton = document.querySelector(".toggle-button");
+
+        toggleButton.addEventListener("click", function() {
+            if (title.style.display === "none") {
+                title.style.display = "block";
+                toggleButton.textContent = "Скрыть";
+            } else {
+                title.style.display = "none";
+                toggleButton.textContent = "Показать";
+            }
+        });
+
+
+        // Task 2
+        const paragraph = document.querySelector(".paragraph");
+        const colorButton = document.querySelector(".color-button");
+
+        colorButton.addEventListener("click", () => {
+            paragraph.style.color = "blue";
+        });
+
+        
+        // Task 3
+        const chanceTitle = document.querySelector(".title2");
+        const chanceButton = document.querySelector(".text-button")
+
+        chanceButton.addEventListener("click", () => {
+            chanceTitle.textContent = "Привет, мир!"
+        })
+
+
+        // Task 4
+        const descriptions = document.querySelectorAll('.task-4 .description');
+
+        descriptions.forEach((element) => {
+            element.textContent = 'Измененный текст';
+        });
+
+
+        // Task 5
+        const descriptions2 = document.querySelectorAll('.task-5 .description');
+
+        descriptions2.forEach((element) => {
+            element.textContent = 'Новый текст';
+        });
+
+
+        // Task 6
+        const addedButton = document.querySelector(".addButton")
+
+        addedButton.addEventListener("click", () => {
+            const pgh = document.createElement("p")
+            pgh.textContent = "Новый абзац"
+            document.body.appendChild(pgh)
+        })
+
+
+        // Task 7
+        const deletedButton = document.querySelector(".delButton")
+
+        deletedButton.addEventListener("click", () => {
+            const firstDescription = document.querySelector(".task-7 .description");
+            if (firstDescription) {
+                firstDescription.remove();
+            }
+        })
+    </script>
+
+</body>
+</html>
