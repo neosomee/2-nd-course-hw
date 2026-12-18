@@ -15,14 +15,35 @@ html {
 }
 
 .hero-page__button {
-    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 247px;
+    height: 66px;
+    padding: 16px 28px;
+
+    background: #202027;
+    border: 1px solid #202027;
+    border-radius: 60px;
+
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 24px;
     color: #FFFFFF;
+    text-decoration: none;
+
+    cursor: pointer;
     transition: 0.3s;
 }
 
 .hero-page__button:hover {
     background: #FFFFFF;
     color: #202027;
+}
+
+.hero-page__button--mobile {
+    display: none;
 }
 
 .hero-page {
@@ -137,27 +158,6 @@ html {
     margin-bottom: 48px;
 }
 
-.hero-page__button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 247px;
-    height: 66px;
-
-    padding: 16px 28px;
-
-    background: #202027;
-    border: 1px solid #202027;
-    border-radius: 60px;
-
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 24px;
-    color: #FFFFFF;
-
-    cursor: pointer;
-}
 
 .games {
     position: relative;
@@ -252,14 +252,30 @@ html {
 }
 
 .games__card {
+    position: relative;
     width: 100%;
     background: #FFFFFF;
     color: #202027;
     border-radius: 30px;
     overflow: hidden;
+
     box-shadow: 0 12px 42px -7px rgba(0, 0, 0, 0.13);
+    transform: scale(1);
     transition: transform 0.3s ease,
                 box-shadow 0.3s ease;
+}
+
+.games__card:hover {
+    transform: scale(1.03);
+    z-index: 2;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.games__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
 }
 
 .games__image {
