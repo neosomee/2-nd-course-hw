@@ -37,7 +37,13 @@ function startQuiz() {
 
 function guessNumbers() {
     let randomNumber = Math.floor(Math.random() * 100) + 1;
-    let userNumber = Number(prompt('Угадай число от 1 до 100'));
+    let input = Number(prompt('Угадай число от 1 до 100'));
+
+    if (input === null) {
+        return;
+    }
+
+    let userNumber = Number(input);
 
     while (userNumber !== randomNumber) {
         if (userNumber > randomNumber) {
@@ -46,7 +52,13 @@ function guessNumbers() {
             alert("Больше!")
         } 
 
-        userNumber = Number(prompt("Попробуй еще раз!"))
+        input = prompt("Попробуй еще раз!");
+
+        if (input === null) {
+            return;
+        }
+
+        userNumber = Number(input);
     }
     alert("Ты угадал!")
 }
@@ -59,7 +71,18 @@ function simpleArithmetic() {
     let operations = ["+", "-", "*", "/"]
     let randomIndex = Math.floor(Math.random() * operations.length);
     let operation = operations[randomIndex];
-    let answer = Number(prompt(`${num1} ${operation} ${num2} = ?`))
+
+        if (operation === "/") {
+        num1 = num1 * num2;
+    }
+
+    const input = prompt(`${num1} ${operation} ${num2} = ?`);
+
+    if (input === null) {
+        return;
+    }
+
+    let answer = Number(input);
     let correctAnswer;
 
     if (operation === "+") {
@@ -87,11 +110,15 @@ function simpleArithmetic() {
 
 
 function reverseText() {
-    let textUser = String(prompt("Введи текст"))
+    let textUser = prompt("Введи текст")
+
+    if (textUser === null) {
+        return;
+    }
+
     let reversingText = textUser.split("").reverse().join("");
     alert(reversingText)
 }
-
 
 
 function rockPaperScissors() {
@@ -139,4 +166,13 @@ function rockPaperScissors() {
         "\nВыбор компьютера: " + computerChoice +
         "\n\n" + result
     );
+}
+
+function changeColor() {
+    const red = Math.floor(Math.random() * 256);
+    const green = Math.floor(Math.random() * 256);
+    const blue = Math.floor(Math.random() * 256);
+
+    document.querySelector(".mini-games").style.backgroundColor =
+        `rgb(${red}, ${green}, ${blue})`;
 }
