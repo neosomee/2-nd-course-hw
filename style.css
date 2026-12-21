@@ -52,6 +52,8 @@ html {
     min-height: 800px;
     display: flex;
     align-items: center;
+    justify-content: center;
+
     padding: 0 8.333%;
 
     background: #E1FF8F url("img/background.png") center / cover no-repeat;
@@ -162,7 +164,6 @@ html {
 .games {
     position: relative;
     width: 100%;
-    min-height: 1470px;
     padding: 100px 24px;
 
     background-color: #202027;
