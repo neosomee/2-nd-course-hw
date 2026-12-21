@@ -9,6 +9,7 @@
     body {
         margin: 0;
     }
+    
 
 
     .hero-page {
@@ -87,6 +88,14 @@
         font-weight: 600;
     }
 
+    .hero-page__button--desktop {
+        display: none;
+    }
+
+    .hero-page__button--mobile {
+        display: flex;
+    }
+
     .hero-page__decoration--big-left {
         width: 35px;
         height: auto;
@@ -151,10 +160,15 @@
         display: none;
     }
 
+    .games__card:hover {
+        transform: none;
+        box-shadow: 0 12px 42px -7px rgba(0, 0, 0, 0.13);
+    }
+
     .mini-games {
         width: 100%;
         height: auto;
-        padding: 48px 16px 9.88px;
+        padding: 48px 16px 48.88px;
         box-sizing: border-box;
         background: #202027;
     }
@@ -333,4 +347,13 @@
 
         color: #000000;
     }
+
+    .hero-page .hero-page__button:hover,
+    .hero-page .hero-page__button:active,
+    .mini-games__button:focus {
+        background: #202027;
+        color: #FFFFFF;
+        border-color: #202027;
+    }
+    
 }
